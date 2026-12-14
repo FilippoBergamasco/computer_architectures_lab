@@ -1,12 +1,19 @@
 #include <stdio.h>
 
-extern int f( int, int );
+extern int asm_gcd( unsigned int, unsigned int );
 
 int main()
 {
-    int a=-3;
-    int b=5;
-    printf("f(%d,%d)=%d\n", a, b, f(a,b) );
+    unsigned int a;
+    unsigned int b;
+
+    printf("Enter the first number: \n");
+    scanf("%d", &a );
+
+    printf("Enter the second number: \n");
+    scanf("%d", &b );
+
+    printf("GCD %d, %d = %d\n", a, b, asm_gcd(a,b) );
 
     return 0;
 }

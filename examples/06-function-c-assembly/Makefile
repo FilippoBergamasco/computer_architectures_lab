@@ -3,14 +3,14 @@ CFLAGS=-Wall -O0 -no-pie -fno-pic -fno-stack-protector -fomit-frame-pointer -mcp
 LDFLAGS=-no-pie -static -static-libgcc
 
 
-program: program.o fun.o
-	$(CC) $(LDFLAGS) fun.o program.o -o program
+program: program.o asm_gcd.o
+	$(CC) $(LDFLAGS) asm_gcd.o program.o -o program
 
 program.o: program.c
 	$(CC) $(CFLAGS) -c -g -o program.o program.c
 
-fun.o:	fun.s
-	as fun.s -o fun.o
+asm_gcd.o:	asm_gcd.s
+	as asm_gcd.s -o asm_gcd.o
 
 
 
